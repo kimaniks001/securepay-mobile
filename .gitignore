@@ -45,3 +45,9 @@ logs/
 /reference/
 docs/WEB_MOBILE_ALIGNMENT_REPORT.md
 
+
+# Generated D1 native project and disposable signing artifacts
+/android/
+*.apk
+*.aab
+*.keystore
