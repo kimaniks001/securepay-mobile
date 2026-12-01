@@ -1,20 +1,27 @@
 import { Stack } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 
-import { AuthProvider } from '../src/hooks/useAuth';
-import { colors } from '../src/theme';
+import { MiniTestProvider } from '../src/mini/MiniTestProvider';
 
 export default function RootLayout() {
   return (
-    <AuthProvider>
+    <MiniTestProvider>
       <StatusBar style="light" />
-      <Stack
-        screenOptions={{
-          headerShown: false,
-          contentStyle: { backgroundColor: colors.background },
-          animation: 'fade',
-        }}
-      />
-    </AuthProvider>
+      <Stack screenOptions={{
+        headerShown: false,
+        contentStyle: { backgroundColor: '#FFFCF8' },
+        animation: 'fade',
+      }}>
+        <Stack.Screen name="index" />
+        <Stack.Screen name="mini/[screen]" />
+        <Stack.Protected guard={false}>
+          <Stack.Screen name="(tabs)" />
+          <Stack.Screen name="welcome" />
+          <Stack.Screen name="login" />
+          <Stack.Screen name="securelink" />
+          <Stack.Screen name="readiness" />
+        </Stack.Protected>
+      </Stack>
+    </MiniTestProvider>
   );
 }

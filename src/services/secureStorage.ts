@@ -31,3 +31,16 @@ export async function clearSecureSession(): Promise<void> {
     SecureStore.deleteItemAsync(KEYS.userProfile),
   ]);
 }
+
+// D1 persists a display preference only. Fictional accounts and drafts stay in memory.
+const MINI_TEST_LANGUAGE_KEY = 'securepay.mini.d1.language';
+
+export function getMiniTestLanguage(): Promise<string | null> {
+  return SecureStore.getItemAsync(MINI_TEST_LANGUAGE_KEY);
+}
+
+export function saveMiniTestLanguage(language: string): Promise<void> {
+  return SecureStore.setItemAsync(MINI_TEST_LANGUAGE_KEY, language, {
+    keychainAccessible: SecureStore.WHEN_UNLOCKED_THIS_DEVICE_ONLY,
+  });
+}

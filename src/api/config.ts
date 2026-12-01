@@ -23,16 +23,14 @@ type ApiConfig = {
 };
 
 const PRODUCTION_HOST_PATTERNS = [/securepay\.ke/i, /api\.securepay\.ke/i];
-// Production securepay.ke URLs are rejected unless EXPO_PUBLIC_SECUREPAY_ALLOW_PRODUCTION_API=true.
+// Keep the historical production origin check, with the production override disabled.
 
 function parseBooleanEnv(value: string | undefined): boolean {
   return value === 'true' || value === '1';
 }
 
 function resolveRequestedMode(): RequestedApiMode {
-  const envMode = process.env.EXPO_PUBLIC_SECUREPAY_API_MODE?.trim().toLowerCase();
-  if (envMode === 'staging') return 'staging';
-  if (envMode === 'production') return 'production';
+  // D1 is a disconnected test package. Environment variables cannot select a transport.
   return 'mock';
 }
 
@@ -53,9 +51,7 @@ function isProductionUrl(url: string): boolean {
 
 function buildConfig(): ApiConfig {
   const requestedMode = resolveRequestedMode();
-  const allowProductionApi = parseBooleanEnv(
-    process.env.EXPO_PUBLIC_SECUREPAY_ALLOW_PRODUCTION_API,
-  );
+  const allowProductionApi = false;
   const writesEnabled = parseBooleanEnv(process.env.EXPO_PUBLIC_SECUREPAY_ENABLE_API_WRITES);
   const configuredBaseUrl = normalizeBaseUrl(process.env.EXPO_PUBLIC_SECUREPAY_API_BASE_URL);
 
@@ -114,7 +110,7 @@ function buildConfig(): ApiConfig {
       environmentLabel: 'Unsafe environment blocked',
       status: 'blocked',
       statusMessage:
-        'Production SecurePay URL blocked by default. Set EXPO_PUBLIC_SECUREPAY_ALLOW_PRODUCTION_API=true only for approved testing. Phase 4 remains read-only.',
+        'Production securepay.ke URLs are blocked.',
     };
   }
 

@@ -1,25 +1,32 @@
 {
   "expo": {
-    "name": "SecurePay",
-    "slug": "securepay-mobile",
+    "name": "SecurePay Mini Test",
+    "slug": "securepay-mini-d1-test",
     "version": "1.0.0",
     "orientation": "portrait",
-    "scheme": "securepay",
-    "icon": "./assets/icon.png",
+    "scheme": "securepay-mini-d1test",
+    "icon": "./assets/mini/securepay-mark-green.png",
     "userInterfaceStyle": "light",
     "ios": {
       "supportsTablet": true,
       "bundleIdentifier": "com.securepay.mobile"
     },
     "android": {
-      "package": "com.securepay.mobile",
-      "adaptiveIcon": {
-        "backgroundColor": "#F4F7F2",
-        "foregroundImage": "./assets/android-icon-foreground.png",
-        "backgroundImage": "./assets/android-icon-background.png",
-        "monochromeImage": "./assets/android-icon-monochrome.png"
-      },
-      "predictiveBackGestureEnabled": false
+      "package": "com.securepay.mini.d1test",
+      "predictiveBackGestureEnabled": false,
+      "allowBackup": false,
+      "blockedPermissions": [
+        "android.permission.INTERNET",
+        "android.permission.ACCESS_NETWORK_STATE",
+        "android.permission.CAMERA",
+        "android.permission.RECORD_AUDIO",
+        "android.permission.READ_EXTERNAL_STORAGE",
+        "android.permission.WRITE_EXTERNAL_STORAGE",
+        "android.permission.SYSTEM_ALERT_WINDOW",
+        "android.permission.USE_BIOMETRIC",
+        "android.permission.USE_FINGERPRINT",
+        "android.permission.VIBRATE"
+      ]
     },
     "web": {
       "favicon": "./assets/favicon.png",
